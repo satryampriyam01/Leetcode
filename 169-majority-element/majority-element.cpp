@@ -1,29 +1,35 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        
-        int majorElement=nums[0];
-        int result=0;
-        int n=nums.size();
 
-        for(int i=0;i<n;i++)
+
+     int n=nums.size();
+     int majority_element=nums[0];
+     int count=0;
+
+
+     for(int i=0;i<n;i++)
+     {
+        if(nums[i]==majority_element)
         {
-            if(nums[i]==majorElement)
+            count++;
+        }
+        else
+        {
+            count--;
+
+            if(count==0)
             {
-                result++;
-            }
-            else
-            {
-                result--;
-                if(result==0)
-                {
-                    majorElement=nums[i];
-                    result++;
-                }
+                majority_element=nums[i];
+                count++;
             }
         }
 
-        return majorElement;
+        
+     }
+
+     return majority_element;
+
 
     }
 };
